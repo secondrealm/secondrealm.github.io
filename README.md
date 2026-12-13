@@ -1,8 +1,8 @@
 # secondrealm.github.io
 
-Eric Rhodes's [personal website](https://secondrealm.github.io/) is a single static page. `index.html` contains the project copy, social metadata, styles, and theme toggle. The site needs no dependencies or build step.
+Eric Rhodes's [personal website](https://secondrealm.github.io/) is a single static page. `index.html` contains the editorial timeline, social metadata, styles, and theme toggle. The site needs no dependencies or build step.
 
-The page uses the Order design system from [Second Realm](https://secondrealm.net/). The original AlphaRealm Handrawn webfont and the Latin webfont builds of Roboto and Rokkitt are served from `fonts/`. The Lucide symbols in `icons.svg` are shared by the utility chips and project links. Font and icon licenses are in `licenses/`.
+The page uses the Order design system from [Second Realm](https://secondrealm.net/). The original AlphaRealm Handrawn webfont and the Latin webfont builds of Roboto and Rokkitt are served from `fonts/`. The profile links use the Lucide symbols in `icons.svg`. Font and icon licenses are in `licenses/`.
 
 ## Preview and edit
 

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eric Rhodes — Select Projects</title>
-  <meta name="description" content="A selection of Eric Rhodes's work in digital art, software, and research since 2019.">
+  <title>Eric Rhodes — Creative Technologist</title>
+  <meta name="description" content="Designing and building with emerging technology, researching how it shapes the human experience.">
   <link rel="canonical" href="https://secondrealm.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Eric Rhodes — Select Projects">
-  <meta property="og:description" content="A selection of Eric Rhodes's work in digital art, software, and research since 2019.">
+  <meta property="og:title" content="Eric Rhodes — Creative Technologist">
+  <meta property="og:description" content="Designing and building with emerging technology, researching how it shapes the human experience.">
   <meta property="og:url" content="https://secondrealm.github.io/">
   <meta name="twitter:card" content="summary">
 
@@ -82,28 +82,19 @@
 
     :root {
       color-scheme: light dark;
-      /* The Order page uses its accent as the outer frame in both modes. */
-      --accent: #c0c0c0;
       --background: light-dark(#ffffff, #333333);
       --text: light-dark(#000000, #ffffff);
       --muted: light-dark(#666666, #bdbdbd);
       --intro-text: light-dark(#333333, #c0c0c0);
-      --link: light-dark(#7e7e7e, #c0c0c0);
       --rule: light-dark(#c0c0c0, #7e7e7e);
-      --quiet-rule: color-mix(in srgb, var(--rule) 35%, transparent);
       --icon: light-dark(#333333, #ffffff);
       --chip-background: light-dark(#f3f3f3, #444444);
       --chip-hover: light-dark(#e7e7e7, #555555);
-      --frame-gutter: 1.5rem;
-      --panel-padding: 2.5rem;
-      --row-outset: -0.5rem;
-      --panel-radius: 12px;
-      --panel-shadow: 0 8px 20px #00000026;
+      --page-gutter: clamp(1rem, 4vw, 2.5rem);
       --font-sans: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-serif: "Rokkitt", Georgia, "Times New Roman", serif;
       --font-brand: "AlphaRealm Handrawn", var(--font-serif);
-      background: var(--accent);
-      padding: var(--frame-gutter);
+      background: var(--background);
     }
 
     :root[data-theme="light"] { color-scheme: light; }
@@ -112,40 +103,25 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      width: min(100%, calc(42.5rem + 2 * var(--panel-padding)));
+      width: min(100% - 2 * var(--page-gutter), 42.5rem);
       margin: 0 auto;
-      padding: var(--panel-padding);
-      border-radius: var(--panel-radius);
-      background: var(--background);
-      box-shadow: var(--panel-shadow);
+      padding-block: 1.5rem 2.5rem;
       color: var(--text);
-      font: 400 1rem/1.6 var(--font-sans);
-      letter-spacing: 0.02rem;
-      word-spacing: 0.02rem;
+      font: 400 1rem/1.65 var(--font-sans);
     }
-
-    a {
-      color: var(--link);
-      text-decoration: none;
-      text-decoration-thickness: 0.06em;
-      text-underline-offset: 0.2em;
-    }
-
-    a:not(.profile-link, .project-link):hover,
-    .project-link:hover span { text-decoration-line: underline; }
 
     :focus-visible {
       outline: 2px solid var(--text);
       outline-offset: 3px;
     }
 
-    h1, h2, h3, p { margin: 0; }
+    h1, h2, p { margin: 0; }
 
     hr {
       height: 0;
       margin: 0;
       border: 0;
-      border-top: 1px solid var(--quiet-rule);
+      border-top: 1px solid var(--rule);
     }
 
     .masthead {
@@ -161,7 +137,6 @@
     .theme-toggle {
       width: 44px;
       height: 44px;
-      margin-inline-end: -0.5rem;
       padding: 0;
       border: 0;
       background: transparent;
@@ -170,11 +145,11 @@
     }
 
     .theme-toggle:not([hidden]) { display: grid; place-items: center; }
-    .theme-toggle:hover { color: var(--accent); }
+    .theme-toggle:hover { background: var(--chip-background); }
     .theme-toggle[aria-pressed="false"] .sun,
     .theme-toggle[aria-pressed="true"] .moon { display: none; }
 
-    .intro { padding-block: 2rem; }
+    .intro { padding-block: clamp(2rem, 6vw, 3.5rem) clamp(1.75rem, 4vw, 2.5rem); }
 
     h1 {
       font: 400 clamp(2.5rem, 1.2rem + 5vw, 4rem)/1.15 var(--font-brand);
@@ -185,6 +160,7 @@
     .tagline {
       margin-top: 0.5rem;
       color: var(--intro-text);
+      max-width: 56ch;
     }
 
     .profile-links {
@@ -208,6 +184,7 @@
       font-size: 0.88rem;
       line-height: 1.1;
       letter-spacing: 0.01em;
+      text-decoration: none;
     }
 
     .profile-link:is(:hover, :focus-visible) {
@@ -227,73 +204,59 @@
       stroke-linejoin: round;
     }
 
-    .selection { padding-top: 1.4rem; }
+    main { padding-block: clamp(1.75rem, 4vw, 2.5rem); }
 
-    h2, h3 {
-      font-family: var(--font-serif);
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: 0.03em;
-    }
+    .lede { color: var(--intro-text); }
 
-    h2 { font-size: clamp(1.5rem, 1.37rem + 0.65vw, 1.85rem); }
-    h3 { font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.55rem); }
-
-    .project-list {
-      margin: 0;
+    .timeline {
+      --marker-center: 0.65625rem;
+      --marker-size: 7px;
+      margin: clamp(2rem, 5vw, 3rem) 0 0;
       padding: 0;
       list-style: none;
     }
 
-    .project {
+    .timeline-entry {
       position: relative;
-      isolation: isolate;
-      padding-block: 1.5rem;
+      padding-inline-start: clamp(1.25rem, 4vw, 2rem);
     }
 
-    .project + .project { border-top: 1px solid var(--quiet-rule); }
+    .timeline-entry:not(:last-child) {
+      padding-block-end: clamp(2rem, 5vw, 3rem);
+    }
 
-    .project::before {
+    /* Each connector ends at the next date, regardless of how the copy wraps. */
+    .timeline-entry:not(:last-child)::before {
       position: absolute;
-      z-index: -1;
-      inset: 0 var(--row-outset);
-      border-radius: 5px;
-      content: "";
-      pointer-events: none;
-    }
-
-    @media (hover: hover) {
-      .project:hover::before { background: var(--chip-background); }
-    }
-
-    .project:has(.project-link:focus-visible)::before { background: var(--chip-background); }
-
-    .project-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      color: var(--text);
-    }
-
-    .project-link::after {
-      position: absolute;
-      inset: 0 var(--row-outset);
-      border-radius: 5px;
+      inset-block: var(--marker-center) calc(0px - var(--marker-center));
+      inset-inline-start: 3px;
+      width: 1px;
+      background: var(--rule);
       content: "";
     }
 
-    .project-link:focus-visible { outline: none; }
-    .project-link:focus-visible::after { outline: 2px solid var(--text); }
+    .timeline-entry::after {
+      position: absolute;
+      inset-block-start: calc(var(--marker-center) - var(--marker-size) / 2);
+      inset-inline-start: 0;
+      width: var(--marker-size);
+      height: var(--marker-size);
+      border-radius: 50%;
+      background: var(--muted);
+      content: "";
+    }
 
-    .arrow { color: var(--icon); font-size: 0.9375rem; }
+    .timeline-date {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .project p { margin-top: 0.5rem; font-size: 0.95rem; }
-    /* Keep inline links above the stretched project link. */
-    .project p a { position: relative; z-index: 1; }
-    .project:last-child { padding-bottom: 2rem; }
-
-    footer hr { border-top-color: var(--rule); }
+    h2 {
+      margin-block: 0.2rem 0.375rem;
+      font: 600 clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem)/1.2 var(--font-serif);
+    }
 
     footer p {
       margin-top: 1rem;
@@ -302,14 +265,9 @@
       text-align: center;
     }
 
-    @media (max-width: 36rem) {
-      :root {
-        --frame-gutter: 0.5rem;
-        --panel-padding: 1rem;
-        --row-outset: 0px;
-      }
-
-      .theme-toggle:not([hidden]) { margin-inline-end: 0; justify-items: end; }
+    @media (max-width: 25rem) {
+      .profile-links { gap: 6px; }
+      .profile-link { padding-inline: 0.5rem; }
     }
   </style>
 </head>
@@ -330,7 +288,7 @@
 
     <div class="intro">
       <h1>Eric Rhodes</h1>
-      <p class="tagline">making art with code, building software with AI, and researching emerging tech</p>
+      <p class="tagline">designing and building with emerging technology, researching how it shapes the human experience.</p>
       <ul class="profile-links" role="list">
         <li><a class="profile-link" href="https://secondrealm.art/?style=order"><svg class="line-icon" aria-hidden="true"><use href="icons.svg#palette"/></svg>Art</a></li>
         <li><a class="profile-link" href="https://github.com/secondrealm"><svg class="line-icon" aria-hidden="true"><use href="icons.svg#code-xml"/></svg>Code</a></li>
@@ -343,31 +301,35 @@
   <hr>
 
   <main>
-    <section class="selection" aria-labelledby="selection-title">
-      <h2 id="selection-title">Select Projects</h2>
-      <ul class="project-list" role="list">
-        <li class="project">
-          <h3><a class="project-link" href="https://secondrealm.art"><span>Second Realm</span><svg class="line-icon arrow" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a></h3>
-          <p>I've been making digital art and helping shape Web3 culture since 2019. My work has generated $1M in primary and secondary art sales, been exhibited internationally, and entered the collection of the Museum of Crypto Art. Along the way, I've explored questions of ownership, authorship, and artistic freedom.</p>
-        </li>
-        <li class="project">
-          <h3><a class="project-link" href="https://subwayalumni.com"><span>Subway Alumni</span><svg class="line-icon arrow" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a></h3>
-          <p>As a lifelong Notre Dame football fan, I wanted a better way to follow the Irish. I built an installable app with schedules, rankings, and twice-daily automated news briefs. It's an exploration of using AI to build bespoke software for an audience of one.</p>
-        </li>
-        <li class="project">
-          <h3><a class="project-link" href="https://github.com/secondrealm/primitives"><span>Primitives</span><svg class="line-icon arrow" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a></h3>
-          <p>An open vocabulary for computational expression. I developed a visual language connecting 100 human emotions to colors and aesthetic attributes, forming the creative DNA of my artistic practice. Published on Ethereum in 2025, the underlying dataset is freely available to artists, designers, developers, and researchers.</p>
-        </li>
-        <li class="project">
-          <h3><a class="project-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5255065"><span>Future of Work Lab</span><svg class="line-icon arrow" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a></h3>
-          <p>What happens to the human experience of work when AI becomes part of it? What began as graduate research at Rutgers evolved into an independent study of 299 workers, examining the relationship between AI use, productivity, meaningful work, and organizational trust.</p>
-        </li>
-        <li class="project">
-          <h3><a class="project-link" href="https://secondrealm.art/22"><span>22: A manifesto (sorta).</span><svg class="line-icon arrow" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a></h3>
-          <p>A collection of 22 principles, observations, and ideas. Not rules or universal truths. Just things I've come to believe help me move through the world. Made using <a href="https://github.com/secondrealm/primitives">Primitives</a>, <a href="https://github.com/secondrealm/fonts">Fonts</a>, and <a href="https://github.com/secondrealm/type">TYPE</a>, three creative tools I developed.</p>
-        </li>
-      </ul>
-    </section>
+    <p class="lede">Throughout my career, I've had the opportunity to design and build through successive waves of technological change. I've always been curious about what emerging technologies make possible and how they shape the human experience.</p>
+
+    <ol class="timeline" role="list">
+      <li class="timeline-entry">
+        <p class="timeline-date"><time datetime="2023">2023</time>–present</p>
+        <h2>Generative AI</h2>
+        <p>AI is changing who gets to build software and how we create and work. I've been exploring what this means as an independent builder, developing bespoke software and creative tools for my own needs. That curiosity also led me to conduct empirical research into how AI shapes the human experience at work.</p>
+      </li>
+      <li class="timeline-entry">
+        <p class="timeline-date"><time datetime="2019">2019</time>–present</p>
+        <h2>Blockchain &amp; Decentralization</h2>
+        <p>The emergence of blockchain-based art markets presented an opportunity to rethink the relationship between artists, audiences, and intermediaries. I began making art on the blockchain, experimenting with decentralized protocols, building creative ventures, and exploring questions of ownership, authorship, and artistic freedom.</p>
+      </li>
+      <li class="timeline-entry">
+        <p class="timeline-date"><time datetime="2018">2018</time>–<time datetime="2019">2019</time></p>
+        <h2>Human-Centered Automation</h2>
+        <p>As digital platforms increasingly turned to automation and machine learning to support users at scale, I was recruited to establish a CX program within Twitter's Global Support Operations. I worked with global teams to bring together brand embodiment, proactive customer service, and human-in-the-loop systems.</p>
+      </li>
+      <li class="timeline-entry">
+        <p class="timeline-date"><time datetime="2016">2016</time>–<time datetime="2018">2018</time></p>
+        <h2>Connected Devices &amp; IoT</h2>
+        <p>Computing was moving beyond screens and into our homes, clothing, and everyday objects. At Google's Advanced Technology and Projects group (ATAP), I designed customer experiences for modular smartphones and connected textiles before helping build the customer experience ecosystem for Google Hardware, including Pixel, Google Home, Chromecast, and Daydream.</p>
+      </li>
+      <li class="timeline-entry">
+        <p class="timeline-date"><time datetime="2006">2006</time>–<time datetime="2015">2015</time></p>
+        <h2>The Social &amp; Mobile Web</h2>
+        <p>The rise of social media, smartphones, e-readers, and digital commerce was changing how brands and creators connected with their audiences. I designed and developed websites for bestselling authors, built digital publishing systems, and helped creators establish their digital presence. I continued working at the intersection of technology, digital marketing, audience engagement, and fan development at HarperCollins and Major League Baseball.</p>
+      </li>
+    </ol>
   </main>
 
   <footer>
