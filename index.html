@@ -95,7 +95,7 @@
       --chip-background: light-dark(#f3f3f3, #444444);
       --chip-hover: light-dark(#e7e7e7, #555555);
       --frame-gutter: 1.5rem;
-      --panel-padding: 2rem;
+      --panel-padding: 2.5rem;
       --panel-radius: 12px;
       --panel-shadow: 0 8px 20px #00000026;
       --font-sans: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -111,7 +111,7 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      width: min(100%, 46.5rem);
+      width: min(100%, calc(42.5rem + 2 * var(--panel-padding)));
       margin: 0 auto;
       padding: var(--panel-padding);
       border-radius: var(--panel-radius);
@@ -304,7 +304,7 @@
     @media (max-width: 36rem) {
       :root {
         --frame-gutter: 0.5rem;
-        --panel-padding: 0.75rem;
+        --panel-padding: 1rem;
       }
     }
   </style>
