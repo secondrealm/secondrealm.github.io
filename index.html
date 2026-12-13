@@ -224,7 +224,6 @@
       stroke-linejoin: round;
     }
 
-    .link-separator { color: var(--muted); }
     .selection { padding-top: 1.4rem; }
 
     h2, h3 {
@@ -243,8 +242,28 @@
       list-style: none;
     }
 
-    .project { padding-block: 1.5rem; }
+    .project {
+      position: relative;
+      isolation: isolate;
+      padding-block: 1.5rem;
+    }
+
     .project + .project { border-top: 1px solid var(--quiet-rule); }
+
+    .project::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0 -0.5rem;
+      border-radius: 5px;
+      content: "";
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .project:hover::before { background: var(--chip-background); }
+    }
+
+    .project:has(.project-link:focus-visible)::before { background: var(--chip-background); }
 
     .project-link {
       display: flex;
@@ -254,10 +273,21 @@
       color: var(--text);
     }
 
+    .project-link::after {
+      position: absolute;
+      inset: 0 -0.5rem;
+      border-radius: 5px;
+      content: "";
+    }
+
+    .project-link:focus-visible { outline: none; }
+    .project-link:focus-visible::after { outline: 2px solid var(--text); }
+
     .arrow { color: var(--icon); font-size: 0.9375rem; }
 
     .project p { margin-top: 0.5rem; font-size: 0.95rem; }
-    .project p + p { margin-top: 0.75rem; }
+    /* Keep inline links above the stretched project link. */
+    .project p a { position: relative; z-index: 1; }
     .project:last-child { padding-bottom: 2rem; }
 
     footer hr { border-top-color: var(--rule); }
@@ -266,6 +296,7 @@
       margin-top: 1rem;
       color: var(--muted);
       font: 400 clamp(0.8rem, 0.65rem + 0.7vw, 0.95rem)/1.6 var(--font-serif);
+      text-align: center;
     }
 
     @media (max-width: 36rem) {
@@ -321,7 +352,6 @@
         <li class="project">
           <h3><a class="project-link" href="https://secondrealm.art/research"><span>Future of Work Lab</span><svg class="line-icon arrow" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a></h3>
           <p>What happens to the human experience of work when AI becomes part of it? What began as graduate research at Rutgers evolved into an independent study of 299 workers, examining the relationship between AI use, productivity, meaningful work, and organizational trust.</p>
-          <p><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5255065">Read the research</a> <span class="link-separator" aria-hidden="true">·</span> <a href="https://osf.io/wxzby">Explore the data</a></p>
         </li>
         <li class="project">
           <h3><a class="project-link" href="https://secondrealm.art/22"><span>22: A manifesto (sorta).</span><svg class="line-icon arrow" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a></h3>
