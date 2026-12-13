@@ -96,6 +96,7 @@
       --chip-hover: light-dark(#e7e7e7, #555555);
       --frame-gutter: 1.5rem;
       --panel-padding: 2.5rem;
+      --row-outset: -0.5rem;
       --panel-radius: 12px;
       --panel-shadow: 0 8px 20px #00000026;
       --font-sans: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -255,7 +256,7 @@
     .project::before {
       position: absolute;
       z-index: -1;
-      inset: 0 -0.5rem;
+      inset: 0 var(--row-outset);
       border-radius: 5px;
       content: "";
       pointer-events: none;
@@ -277,7 +278,7 @@
 
     .project-link::after {
       position: absolute;
-      inset: 0 -0.5rem;
+      inset: 0 var(--row-outset);
       border-radius: 5px;
       content: "";
     }
@@ -305,7 +306,10 @@
       :root {
         --frame-gutter: 0.5rem;
         --panel-padding: 1rem;
+        --row-outset: 0px;
       }
+
+      .theme-toggle:not([hidden]) { margin-inline-end: 0; justify-items: end; }
     }
   </style>
 </head>
