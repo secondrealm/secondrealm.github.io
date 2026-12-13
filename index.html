@@ -94,6 +94,7 @@
       --icon: light-dark(#333333, #ffffff);
       --chip-background: light-dark(#f3f3f3, #444444);
       --chip-hover: light-dark(#e7e7e7, #555555);
+      --frame-gutter: 1.5rem;
       --panel-padding: 2rem;
       --panel-radius: 12px;
       --panel-shadow: 0 8px 20px #00000026;
@@ -101,6 +102,7 @@
       --font-serif: "Rokkitt", Georgia, "Times New Roman", serif;
       --font-brand: "AlphaRealm Handrawn", var(--font-serif);
       background: var(--accent);
+      padding: var(--frame-gutter);
     }
 
     :root[data-theme="light"] { color-scheme: light; }
@@ -109,8 +111,8 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      width: min(100% - 2rem, 46.5rem);
-      margin: 1.5rem auto;
+      width: min(100%, 46.5rem);
+      margin: 0 auto;
       padding: var(--panel-padding);
       border-radius: var(--panel-radius);
       background: var(--background);
@@ -158,7 +160,7 @@
     .theme-toggle {
       width: 44px;
       height: 44px;
-      margin-inline-end: -0.75rem;
+      margin-inline-end: -0.5rem;
       padding: 0;
       border: 0;
       background: transparent;
@@ -300,7 +302,10 @@
     }
 
     @media (max-width: 36rem) {
-      :root { --panel-padding: 1rem; }
+      :root {
+        --frame-gutter: 0.5rem;
+        --panel-padding: 0.75rem;
+      }
     }
   </style>
 </head>
